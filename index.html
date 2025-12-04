@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MeghLokya 💗</title>
+<style>
+body{
+    margin:0;
+    padding:0;
+    font-family:'Poppins', sans-serif;
+    background:#ffe6f2;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+.container{
+    text-align:center;
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    width:90%;
+    max-width:450px;
+    box-shadow:0 0 20px rgba(255,105,180,0.3);
+}
+input{
+    padding:10px;
+    border-radius:15px;
+    border:1px solid #ff99cc;
+    width:70%;
+    font-size:16px;
+    outline:none;
+    text-align:center;
+}
+button{
+    margin-top:15px;
+    padding:10px 25px;
+    border:none;
+    border-radius:15px;
+    background:#ff66b3;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:.3s;
+}
+button:hover{transform:scale(1.05);}
+.heart{
+    position:fixed;
+    font-size:22px;
+    color:#ff3399;
+    opacity:0.7;
+    animation:float 5s linear infinite;
+}
+@keyframes float{
+    0%{transform:translateY(100vh) rotate(0deg);}
+    100%{transform:translateY(-10vh) rotate(360deg); opacity:0;}
+}
+#typedText{
+    white-space:pre-wrap;
+    font-size:17px;
+    text-align:left;
+    display:none;
+    line-height:1.5;
+}
+</style>
+</head>
+
+<body>
+
+<!-- SCREEN 1 -->
+<div class="container" id="screen1">
+    <h2>Type <b>meghlokya</b> to enter 💗</h2>
+    <input id="passwordInput" placeholder="Enter here">
+    <button onclick="checkPassword()">Enter</button>
+</div>
+
+<!-- SCREEN 2 -->
+<div class="container" id="screen2" style="display:none;">
+    <h2>HEY MY TRILOKI 💞</h2>
+    <p>You are so special to me and I want you to feel it too 💗</p>
+    <button onclick="showLetter()">Continue →</button>
+</div>
+
+<!-- SCREEN 3 -->
+<div class="container" id="screen3" style="display:none;">
+    <h2>Dear Trilokya 💌</h2>
+    <p id="typedText"></p>
+</div>
+
+<script>
+// Floating hearts
+setInterval(()=>{
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random()*100+"vw";
+    heart.style.fontSize = (15+Math.random()*20)+"px";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),5000);
+},400);
+
+// Password check
+function checkPassword(){
+    let val = document.getElementById("passwordInput").value.trim().toLowerCase();
+    if(val==="meghlokya"){
+        document.getElementById("screen1").style.display="none";
+        document.getElementById("screen2").style.display="block";
+    } else{
+        alert("Try again bestie 😗");
+    }
+}
+
+// Show letter
+function showLetter(){
+    document.getElementById("screen2").style.display="none";
+    document.getElementById("screen3").style.display="block";
+    document.getElementById("typedText").style.display="block";
+    typeLetter();
+}
+
+// Full long para
+let message = `Trilokya, I don’t think you fully understand what you are to me so let me say it properly today. You came into my life at the exact moment I needed someone like you and I don’t think it was random, it really feels like God placed you here on purpose. You’re this crazy loud tomboy girl who laughs like there’s no tomorrow but still somehow you’re my peace. You’re the type of friend who doesn’t just talk, you actually listen, you understand me in ways most people don’t even try to. Whenever I mess up or make the dumbest decisions, you’re not the one who backs away or judges me, you’re the one who stays and helps me clean the mess. You guide me, you correct me, you give me advice even when I don’t ask for it but I secretly needed it. You don’t know how many times you’ve saved me mentally without even realising.
+
+I prayed for a friend like you years ago, someone who is real, supportive, loving and safe. And then you happened. Now that you’re here I’m genuinely scared to ever lose you because friends like you are once in a lifetime and I don’t want another version, I only want you. You make my days better without trying. When we’re on call and you’re screaming or laughing like a crackhead, that’s literally my favourite part of the whole day. I’ll be tired, irritated or sad and then you appear with your chaos and suddenly everything feels lighter. You light up my mood like festival lights in a dark street. Even silence with you is comfortable and that’s rare.
+
+I love the way you love K dramas and how you’re obsessed with white boys like it’s your personal aesthetic. It’s so funny yet so cute that you’re genuinely serious about it. You are annoying sometimes and you tease me more than required but I wouldn’t want you any other way because that’s you and I love you exactly like that. You’re not perfect and neither am I but together we’re just right. You feel like home, like a person I can cry to and laugh with in the same hour. I trust you, I value you and I choose you every single time. More than any boy, more than any random person, more than any temporary friendship that comes and goes.
+
+If one day life gets busy or we grow older or things change, I want you to remember this. You are special to me in a way words still fail to explain completely. You are not just a bestfriend, you are my comfort spot, my chaos partner, my emotional support, my happy pill. I need you in my life the same way I need air on bad days. I want to hold on to this friendship for a very long time because I don’t think I can ever replace you and honestly I don’t want to. People like you don’t come twice and I’m the luckiest girl that I met you. I don’t know how the future looks but I hope you stay in it with me. So don’t leave me okay. You’re my girl and I’m grateful for you every single day.`;
+
+let i=0;
+function typeLetter(){
+    if(i<message.length){
+        document.getElementById("typedText").innerHTML += message.charAt(i);
+        i++;
+        setTimeout(typeLetter,35);
+    }
+}
+</script>
+
+</body>
+</html>
